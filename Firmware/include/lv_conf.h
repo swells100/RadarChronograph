@@ -34,7 +34,7 @@
  *  - LV_STDLIB_RTTHREAD
  *  - LV_STDLIB_CUSTOM: Custom (implemented externally)
  */
-#define LV_USE_STDLIB_MALLOC LV_STDLIB_BUILTIN
+#define LV_USE_STDLIB_MALLOC LV_STDLIB_CLIB
 
 /** String functions source
  *  Possible values:
@@ -231,34 +231,34 @@
 #define LV_DRAW_SW_SUPPORT_RGB565 1
 
 /** RGB565 swapped */
-#define LV_DRAW_SW_SUPPORT_RGB565_SWAPPED 1
+#define LV_DRAW_SW_SUPPORT_RGB565_SWAPPED 0
 
 /** RGB565A8 */
 #define LV_DRAW_SW_SUPPORT_RGB565A8 1
 
 /** RGB888 */
-#define LV_DRAW_SW_SUPPORT_RGB888 1
+#define LV_DRAW_SW_SUPPORT_RGB888 0
 
 /** XRGB8888 */
-#define LV_DRAW_SW_SUPPORT_XRGB8888 1
+#define LV_DRAW_SW_SUPPORT_XRGB8888 0
 
 /** ARGB8888 */
-#define LV_DRAW_SW_SUPPORT_ARGB8888 1
+#define LV_DRAW_SW_SUPPORT_ARGB8888 0
 
 /** ARGB8888 premultiplied */
-#define LV_DRAW_SW_SUPPORT_ARGB8888_PREMULTIPLIED 1
+#define LV_DRAW_SW_SUPPORT_ARGB8888_PREMULTIPLIED 0
 
 /** L8 */
-#define LV_DRAW_SW_SUPPORT_L8 1
+#define LV_DRAW_SW_SUPPORT_L8 0
 
 /** AL88 */
-#define LV_DRAW_SW_SUPPORT_AL88 1
+#define LV_DRAW_SW_SUPPORT_AL88 0
 
 /** A8 */
-#define LV_DRAW_SW_SUPPORT_A8 1
+#define LV_DRAW_SW_SUPPORT_A8 0
 
 /** I1 */
-#define LV_DRAW_SW_SUPPORT_I1 1
+#define LV_DRAW_SW_SUPPORT_I1 0
 
 #if LV_DRAW_SW_SUPPORT_I1
 /** Pixels brighter than this luminance become active (set) when rendering to I1. */

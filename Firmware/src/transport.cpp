@@ -122,7 +122,7 @@ void transport_init() {
   IPAddress gw(NET_GATEWAY[0], NET_GATEWAY[1], NET_GATEWAY[2], NET_GATEWAY[3]);
   Ethernet.begin(ip, mask, gw);
 #endif
-  client.setConnectionTimeoutEnabled(false);   // connect() must not block the DMA consumer
+// client.setConnectionTimeoutEnabled(false);   // connect() must not block the DMA consumer // version error
 #endif
 }
 
@@ -136,7 +136,9 @@ void transport_service() {
         had_conn = false;
       }
       if (sink_eth.active) { sink_eth.active = false; sink_reset(sink_eth); }
-      if (!client.connecting() && Ethernet.linkState() &&
+      // if (!client.connecting() && Ethernet.linkState() &&  //Version error
+      //    (millis() - last_attempt) >= NET_RECONNECT_MS)
+      if (Ethernet.linkState() &&
           (millis() - last_attempt) >= NET_RECONNECT_MS) {
         last_attempt = millis();
         attempts++;

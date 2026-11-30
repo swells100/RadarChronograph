@@ -42,3 +42,7 @@
 
 # TJ's stupid mac files
 .DS_Store
+
+# PC LCD Simulator
+/vcpkg/
+/PC_Simulator/build/
