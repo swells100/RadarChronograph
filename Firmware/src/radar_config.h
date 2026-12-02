@@ -37,7 +37,7 @@ static constexpr uint32_t ARM_DURATION_MS  = 10000;
 // Sampling
 // ---------------------------------------------------------------------------
 static constexpr uint32_t FFT_SIZE        = 1024;     // real samples per block; must be 1024
-static constexpr uint32_t SAMPLE_RATE_HZ  = 250000;   // see README for ceiling
+static constexpr uint32_t SAMPLE_RATE_HZ  = 500000;   // see README for ceiling
 static constexpr uint8_t  ADC_BITS        = 12;
 static constexpr uint8_t  ADC_AVERAGING   = 1;        // 1 = off. More averaging lowers max rate.
 #define RADAR_CONV_SPEED  ADC_CONVERSION_SPEED::HIGH_SPEED
@@ -85,14 +85,14 @@ static constexpr float    SHOT_MIN_SPEED_MPS = 6.0f; // tracks slower than this 
 //   FILTER_ORDER   : poles per edge, even 2..8 (4 = 24 dB/octave per edge)
 // ---------------------------------------------------------------------------
 #define RADAR_BANDPASS 1
-static constexpr float   FILTER_LOW_HZ  = 3000.0f;
-static constexpr float   FILTER_HIGH_HZ = 300000.0f;
-static constexpr uint8_t FILTER_ORDER   = 4;
+static constexpr float   FILTER_LOW_HZ  = 1000.0f;
+static constexpr float   FILTER_HIGH_HZ = 50000.0f;
+static constexpr uint8_t FILTER_ORDER   = 8;
 
 // ---------------------------------------------------------------------------
 // Radar
 // ---------------------------------------------------------------------------
-static constexpr float RADAR_CARRIER_HZ = 24.125e9f;   // transmit frequency
+static constexpr float RADAR_CARRIER_HZ = 24e9f;   // transmit frequency
 static constexpr float LIGHT_SPEED_MPS  = 299792458.0f;
 // Doppler shift -> radial speed: v = f_d * c / (2 * f_carrier)  (about 161 Hz per m/s)
 static constexpr float DOPPLER_MPS_PER_HZ = LIGHT_SPEED_MPS / (2.0f * RADAR_CARRIER_HZ);
@@ -109,7 +109,7 @@ static constexpr float DOPPLER_MPS_PER_HZ = LIGHT_SPEED_MPS / (2.0f * RADAR_CARR
 // A block is 1024 samples (4.1 ms at 250 kS/s), so a fast bullet crossing a narrow beam
 // may only be present in one block: keep DET_CONFIRM_BLOCKS at 1 unless noise triggers it.
 // ---------------------------------------------------------------------------
-static constexpr float    DET_MIN_DBFS       = -50.0f; // peak must exceed this to count as a bullet
+static constexpr float    DET_MIN_DBFS       = -25.0f; // peak must exceed this to count as a bullet
 static constexpr uint32_t DET_MIN_BIN        = 4;      // ignore the lowest bins (DC / bias residue)
 static constexpr uint32_t DET_CONFIRM_BLOCKS = 1;      // consecutive blocks with a peak before a bullet counts
 static constexpr uint32_t DET_TRACK_BINS     = 12;     // follow the peak +/- this many bins per block
