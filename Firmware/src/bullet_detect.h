@@ -16,3 +16,5 @@ void detect_init(uint32_t sample_rate_hz);
 // (FFT_BINS complex floats, Re/Im interleaved). While `armed` is false nothing is
 // detected and any tracking is dropped.
 DetectResult detect_update(const float *spectrum, bool armed);
+
+void detect_reset();

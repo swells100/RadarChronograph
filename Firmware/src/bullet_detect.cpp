@@ -21,6 +21,15 @@ void detect_init(uint32_t sample_rate_hz) {
   thr2 = thr * thr;
 }
 
+void detect_reset() {
+    tracking = false;
+    cand_bin = 0;
+    confirm = 0;
+    fund_bin = 0;
+    lost = 0;
+    bullets = 0;
+}
+
 // Index of the strongest bin in [lo, hi] (inclusive, clipped to the valid range).
 static uint32_t argmax(uint32_t lo, uint32_t hi) {
   if (lo < DET_MIN_BIN) lo = DET_MIN_BIN;

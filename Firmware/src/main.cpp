@@ -30,6 +30,7 @@ static uint32_t max_proc_us = 0;
 static uint32_t last_bullets = 0;
 static uint32_t shot_count = 0;                  // shots completed since power-up (shown on the display)
 static uint16_t sig_min = 0xFFFF, sig_max = 0;   // raw Doppler level seen since the last status line
+static bool was_armed = false;
 
 void setup() {
   // First thing: radar enable pin to its inactive (high) level = disarmed.
@@ -79,6 +80,17 @@ void loop() {
   }
   arm_update();                         // auto-disarm when the arm time is up
 
+  if (was_armed && !arm_active()) {
+    shot_count = 0;
+    last_bullets = 0;
+
+    detect_reset();
+    shot_init(SHOT_MIN_SPEED_MPS);
+
+    lcd_show_shot(0, 0.0f);
+  }
+
+was_armed = arm_active();
   AdcBlock blk;
   if (adc_acquire_poll(&blk)) {
     if (warmup_left) {
