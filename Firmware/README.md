@@ -16,7 +16,7 @@ tools/receiver_plot.py   PC listener + live plots (with zoom) + bullet log + wav
 tools/showcase.py        showcase mode: web server, shot detection, simulator (used by receiver_plot.py --showcase)
 tools/showcase.html      showcase page (HTML/CSS/JS in one file, no internet needed)
 ```
-Options:
+## Options:
 
 ```
 python tools/receiver_plot.py --history-ms 2        # starting window; 2-5 ms shows individual cycles, 250 (default) shows a whole burst
