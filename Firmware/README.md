@@ -16,3 +16,11 @@ tools/receiver_plot.py   PC listener + live plots (with zoom) + bullet log + wav
 tools/showcase.py        showcase mode: web server, shot detection, simulator (used by receiver_plot.py --showcase)
 tools/showcase.html      showcase page (HTML/CSS/JS in one file, no internet needed)
 ```
+Options:
+
+```
+python tools/receiver_plot.py --history-ms 2        # starting window; 2-5 ms shows individual cycles, 250 (default) shows a whole burst
+python tools/receiver_plot.py --buffer-ms 5000      # how much waveform is kept for zooming out / panning (default 2000)
+python tools/receiver_plot.py --record run1.npz     # save raw A10 samples + flags when the stream ends, for offline analysis
+python tools/receiver_plot.py --save frame.png --save-after 60   # headless: save one frame after 60 packets
+```
